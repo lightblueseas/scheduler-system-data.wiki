@@ -44,3 +44,17 @@ startDate | endDate
 2017-04-04|2017-04-05
 2017-04-03|2017-04-04
 ```
+
+For negate the above select statement add the not keyword:
+```sql
+SET @start='2017-04-04', @end='2017-04-04';
+SELECT distinct * FROM timeframes as i
+ where **not**
+ (
+ ((i.startDate <= @start and i.endDate >= @start ) 
+	or (i.startDate <= @end and i.endDate >= @end)) 
+	or 
+    ((i.startDate >= @start and i.startDate <= @end) 
+		or (i.endDate >= @start and i.endDate <= @end))
+        );
+```
